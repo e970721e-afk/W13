@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>服務與規範查詢 - 寶貝勃鬥館</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff2a85;
+      --primary-glow: rgba(255, 42, 133, 0.45);
+      --secondary: #00e5ff;
+      --accent-purple: #a855f7;
+      --bg: #090612;
+      --card-bg: #140f24;
+      --text-main: #f8f7ff;
+      --text-muted: #b3add0;
+      --border: rgba(168, 85, 247, 0.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at top right, #1f103a 0%, var(--bg) 55%);
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 36px 20px 60px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      background: rgba(20, 15, 36, 0.8);
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 229, 255, 0.15);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(168, 85, 247, 0.2);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      text-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d0919;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+      margin-bottom: 22px;
+    }
+
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .info-box {
+      padding: 22px;
+      border-radius: 14px;
+      background: rgba(168, 85, 247, 0.1);
+      border: 1px solid rgba(168, 85, 247, 0.4);
+    }
+
+    .info-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .info-text {
+      color: var(--text-main);
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">← 回首頁</a>
+
+    <div class="card">
+      <h1>🔍 服務與規範查詢</h1>
+      <p class="subtitle">選擇你想了解的區域或項目，馬上查看詳細說明。</p>
+
+      <label for="topic">選擇查詢項目</label>
+      <select id="topic" onchange="showInfo()">
+        <option value="smell">公共區域：純聞味道（NT$ 100）</option>
+        <option value="deep">公共區域：深入交流（NT$ 1,500 起）</option>
+        <option value="normal_room">一般包廂（NT$ 3,200 / 2 小時）</option>
+        <option value="vip_room">VIP 尊榮包廂（NT$ 5,000 / 2 小時）</option>
+        <option value="snacks">加點零食說明（NT$ 150 / 份）</option>
+        <option value="rules">入場須知與安全規範</option>
+      </select>
+
+      <div class="info-box">
+        <div class="info-title" id="infoTitle">公共區域：純聞味道（NT$ 100）</div>
+        <p class="info-text" id="infoText">適合第一次來、還在適應環境的毛孩。可在公共區域自由嗅聞、認識新朋友，沒有時間壓力。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      smell: {
+        title: '公共區域：純聞味道（NT$ 100）',
+        text: '適合第一次來、還在適應環境的毛孩。可在公共區域自由嗅聞、認識新朋友，沒有時間壓力。'
+      },
+      deep: {
+        title: '公共區域：深入交流（NT$ 1,500 起）',
+        text: '包含完整自然社交體驗與現場專人照護引導，讓毛孩在安全放心的氛圍下與夥伴互動，依體型與時段調整費用。'
+      },
+      normal_room: {
+        title: '一般包廂（NT$ 3,200 / 2 小時）',
+        text: '獨立的私密互動空間，適合想專心交流、不喜歡被打擾的毛孩。本方案不含點心，若有需要可另外加點零食。'
+      },
+      vip_room: {
+        title: 'VIP 尊榮包廂（NT$ 5,000 / 2 小時）',
+        text: '寬敞升級版獨立包廂，搭配專屬夜店氣氛燈光，並免費附贈寵物專屬點心與飲水服務，讓毛孩享受最高規格待遇。'
+      },
+      snacks: {
+        title: '加點零食說明（NT$ 150 / 份）',
+        text: '提供天然無添加的寵物小點心（雞肉乾、地瓜條等），無論在公共區域或一般包廂皆可隨時加點。'
+      },
+      rules: {
+        title: '入場須知與安全規範',
+        text: '1. 入場毛孩須完成基本疫苗接種。\n2. 若有特殊過敏食材或性格較敏感，請提前告知現場人員。\n3. 館內禁止飼主強迫毛孩互動，一切以毛孩自然意願為主。'
+      }
+    };
+
+    function showInfo() {
+      const key = document.getElementById('topic').value;
+      document.getElementById('infoTitle').textContent = data[key].title;
+      document.getElementById('infoText').innerText = data[key].text;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>消費試算 - 寶貝勃鬥館</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff2a85;
+      --primary-glow: rgba(255, 42, 133, 0.45);
+      --secondary: #00e5ff;
+      --accent-purple: #a855f7;
+      --bg: #090612;
+      --card-bg: #140f24;
+      --text-main: #f8f7ff;
+      --text-muted: #b3add0;
+      --border: rgba(168, 85, 247, 0.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at top right, #1f103a 0%, var(--bg) 55%);
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 36px 20px 60px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      background: rgba(20, 15, 36, 0.8);
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 229, 255, 0.15);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(168, 85, 247, 0.2);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      text-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d0919;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-purple));
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 16px var(--primary-glow);
+      transition: transform 0.2s ease;
+      margin-top: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .result-box {
+      margin-top: 24px;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(0, 229, 255, 0.08);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      text-align: center;
+    }
+
+    .result-label {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .result-price {
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .result-detail {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">← 回首頁</a>
+
+    <div class="card">
+      <h1>🧮 消費試算機</h1>
+      <p class="subtitle">輸入毛孩數量與選擇方案，還可以加點零食，幫你快速算出預估費用。</p>
+
+      <div class="form-group">
+        <label for="plan">選擇方案</label>
+        <select id="plan">
+          <option value="100">純聞味道（公共區域）— NT$ 100 / 隻</option>
+          <option value="1500">深入交流（公共區域）— NT$ 1,500 / 隻</option>
+          <option value="3200">一般包廂（2 小時，不含點心）— NT$ 3,200 / 間</option>
+          <option value="5000">VIP 尊榮包廂（2 小時，含點心飲水）— NT$ 5,000 / 間</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="count">數量（毛孩隻數 / 包廂間數）</label>
+        <input type="number" id="count" min="1" value="1">
+      </div>
+
+      <div class="form-group">
+        <label for="snacks">加點寵物零食（NT$ 150 / 份）</label>
+        <input type="number" id="snacks" min="0" value="0">
+      </div>
+
+      <button class="btn" onclick="calculate()">開始試算</button>
+
+      <div class="result-box" id="resultBox">
+        <div class="result-label">預估總金額</div>
+        <div class="result-price" id="totalPrice">NT$ 100</div>
+        <div class="result-detail" id="detailText">純聞味道（公共區域） × 1</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function calculate() {
+      const planSelect = document.getElementById('plan');
+      const unitPrice = parseInt(planSelect.value, 10);
+      const count = Math.max(1, parseInt(document.getElementById('count').value, 10) || 1);
+      const snacks = Math.max(0, parseInt(document.getElementById('snacks').value, 10) || 0);
+
+      const total = unitPrice * count + snacks * 150;
+      const planName = planSelect.options[planSelect.selectedIndex].text.split('—')[0].trim();
+
+      document.getElementById('totalPrice').textContent = 'NT$ ' + total.toLocaleString();
+      let detail = `${planName} × ${count}`;
+      if (snacks > 0) {
+        detail += ` ＋ 加點零食 × ${snacks}`;
+      }
+      document.getElementById('detailText').textContent = detail;
+    }
+  </script>
+</body>
+</html>

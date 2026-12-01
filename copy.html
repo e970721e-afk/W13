@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>預約訊息產生器 - 寶貝勃鬥館</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff2a85;
+      --primary-glow: rgba(255, 42, 133, 0.45);
+      --secondary: #00e5ff;
+      --accent-purple: #a855f7;
+      --bg: #090612;
+      --card-bg: #140f24;
+      --text-main: #f8f7ff;
+      --text-muted: #b3add0;
+      --border: rgba(168, 85, 247, 0.35);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background: radial-gradient(circle at top right, #1f103a 0%, var(--bg) 55%);
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: 36px 20px 60px;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--secondary);
+      text-decoration: none;
+      font-weight: 500;
+      margin-bottom: 24px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.4);
+      background: rgba(20, 15, 36, 0.8);
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(0, 229, 255, 0.15);
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.35);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: 0 8px 28px rgba(168, 85, 247, 0.2);
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      text-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 0.95rem;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--secondary);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #0d0919;
+      color: var(--text-main);
+      font-size: 1rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 10px var(--primary-glow);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      border: none;
+      border-radius: 12px;
+      background: linear-gradient(90deg, var(--primary), var(--accent-purple));
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 0 16px var(--primary-glow);
+      margin-top: 6px;
+    }
+
+    .btn-copy {
+      background: linear-gradient(90deg, #00b4d8, var(--secondary));
+      color: #090612;
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.4);
+      margin-top: 12px;
+    }
+
+    .output-area {
+      margin-top: 22px;
+    }
+
+    textarea {
+      min-height: 150px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .copy-tip {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--secondary);
+      margin-top: 8px;
+      min-height: 22px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="back-btn">← 回首頁</a>
+
+    <div class="card">
+      <h1>📝 預約訊息產生器</h1>
+      <p class="subtitle">填好資料後按下產生，就能一鍵複製預約訊息傳給我們！</p>
+
+      <div class="form-group">
+        <label for="ownerName">飼主稱呼</label>
+        <input type="text" id="ownerName" placeholder="例如：陳先生 / 小美">
+      </div>
+
+      <div class="form-group">
+        <label for="petName">毛孩名字與品種</label>
+        <input type="text" id="petName" placeholder="例如：豆豆（柴犬）">
+      </div>
+
+      <div class="form-group">
+        <label for="plan">預約方案</label>
+        <select id="plan">
+          <option value="純聞味道（公共區域）">純聞味道（公共區域）</option>
+          <option value="深入交流（公共區域）">深入交流（公共區域）</option>
+          <option value="一般包廂（2 小時，不含點心）">一般包廂（2 小時，不含點心）</option>
+          <option value="VIP 尊榮包廂（2 小時，含點心飲水）">VIP 尊榮包廂（2 小時，含點心飲水）</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="snackCount">加點零食份數（NT$ 150 / 份）</label>
+        <input type="number" id="snackCount" min="0" value="0">
+      </div>
+
+      <div class="form-group">
+        <label for="visitTime">希望預約時間</label>
+        <input type="text" id="visitTime" placeholder="例如：本週五晚上 21:00">
+      </div>
+
+      <button class="btn" onclick="generateText()">產生預約文字</button>
+
+      <div class="output-area">
+        <label for="resultText">產生的預約訊息</label>
+        <textarea id="resultText" readonly placeholder="按下上方按鈕後，這裡會出現可以複製的文字..."></textarea>
+        <button class="btn btn-copy" onclick="copyText()">📋 一鍵複製文字</button>
+        <div class="copy-tip" id="copyTip"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function generateText() {
+      const owner = document.getElementById('ownerName').value.trim() || '（未填寫）';
+      const pet = document.getElementById('petName').value.trim() || '（未填寫）';
+      const plan = document.getElementById('plan').value;
+      const snacks = Math.max(0, parseInt(document.getElementById('snackCount').value, 10) || 0);
+      const time = document.getElementById('visitTime').value.trim() || '（未填寫）';
+
+      const msg =
+`您好，我想預約【寶貝勃鬥館】！
+・飼主稱呼：${owner}
+・毛孩資料：${pet}
+・預約方案：${plan}
+・加點零食：${snacks} 份
+・希望時間：${time}
+再麻煩幫我確認是否有空位，謝謝！`;
+
+      document.getElementById('resultText').value = msg;
+      document.getElementById('copyTip').textContent = '';
+    }
+
+    function copyText() {
+      const textarea = document.getElementById('resultText');
+      if (!textarea.value) {
+        document.getElementById('copyTip').textContent = '請先按下「產生預約文字」喔！';
+        return;
+      }
+      navigator.clipboard.writeText(textarea.value).then(() => {
+        document.getElementById('copyTip').textContent = '✅ 已成功複製！可以直接貼上囉。';
+      });
+    }
+  </script>
+</body>
+</html>
