@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員專區 - 寶貝勃鬥館</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #ff2a85;
+      --secondary: #00e5ff;
+      --accent-purple: #a855f7;
+      --bg: #090612;
+      --card-bg: #140f24;
+      --text-main: #f8f7ff;
+      --text-muted: #b3add0;
+      --border: rgba(168, 85, 247, 0.35);
+      --shadow: 0 8px 28px rgba(168, 85, 247, 0.2);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(255, 42, 133, 0.16) 0%, transparent 40%),
+        radial-gradient(circle at 15% 25%, rgba(0, 229, 255, 0.12) 0%, transparent 45%),
+        var(--bg);
+      color: var(--text-main);
+      line-height: 1.75;
+      padding: 24px 16px 64px;
+    }
+
+    .container { max-width: 820px; margin: 0 auto; }
+
+    .site-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      margin-bottom: 24px;
+      background: rgba(20, 15, 36, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .site-nav .nav-brand { font-weight: 700; color: var(--text-main); text-decoration: none; }
+    .site-nav .nav-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .site-nav .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+    .site-nav .nav-links a:hover,
+    .site-nav .nav-links a.active {
+      color: var(--text-main);
+      background: rgba(168, 85, 247, 0.25);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    h2 { font-size: 1.25rem; margin-bottom: 14px; }
+    .subtitle { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px; }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(168, 85, 247, 0.25);
+      color: var(--text-main);
+      border-color: var(--accent-purple);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-size: 0.9rem; color: var(--text-muted); margin-bottom: 6px; }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(9, 6, 18, 0.8);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    .btn-danger {
+      background: rgba(255, 42, 133, 0.18);
+      border: 1px solid rgba(255, 42, 133, 0.45);
+      color: #ff85b8;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      min-height: 22px;
+      color: var(--secondary);
+    }
+    .msg.error { color: #ff85b8; }
+
+    .member-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .pet-list {
+      display: grid;
+      gap: 12px;
+    }
+    .pet-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(9, 6, 18, 0.65);
+      border: 1px solid var(--border);
+    }
+    .pet-title { font-weight: 700; font-size: 1.05rem; }
+    .pet-meta { color: var(--text-muted); font-size: 0.9rem; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav class="site-nav">
+      <a href="index.html" class="nav-brand">🐾 寶貝勃鬥館</a>
+      <div class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="calc.html">消費試算</a>
+        <a href="lookup.html">服務查詢</a>
+        <a href="copy.html">預約訊息</a>
+        <a href="member.html" class="active">會員專區</a>
+      </div>
+    </nav>
+
+    <!-- 未登入區塊 -->
+    <div id="authCard" class="card">
+      <h1>🐾 會員專區</h1>
+      <p class="subtitle">登入後即可管理「我的毛孩」資料，每個帳號的毛孩資料完全獨立保密。</p>
+
+      <div class="tabs">
+        <button type="button" id="tabLogin" class="tab-btn active" onclick="switchTab('login')">會員登入</button>
+        <button type="button" id="tabRegister" class="tab-btn" onclick="switchTab('register')">註冊新帳號</button>
+      </div>
+
+      <form id="authForm" onsubmit="handleAuth(event)">
+        <div class="form-group">
+          <label for="username">帳號</label>
+          <input type="text" id="username" placeholder="請輸入帳號" required>
+        </div>
+        <div class="form-group">
+          <label for="password">密碼（至少 4 個字元）</label>
+          <input type="password" id="password" placeholder="請輸入密碼" required minlength="4">
+        </div>
+        <button type="submit" id="authSubmitBtn" class="btn">登入</button>
+        <div id="authMsg" class="msg"></div>
+      </form>
+    </div>
+
+    <!-- 已登入區塊 -->
+    <div id="memberArea" class="hidden">
+      <div class="card">
+        <div class="member-header">
+          <div>
+            <h1>👋 歡迎回來，<span id="welcomeUser"></span></h1>
+            <p class="subtitle" style="margin-bottom:0;">你可以在這裡新增、查看與刪除自己的毛孩資料。</p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="handleLogout()">登出</button>
+        </div>
+
+        <h2>➕ 新增我的毛孩</h2>
+        <form id="petForm" onsubmit="handleAddPet(event)">
+          <div class="form-grid">
+            <div>
+              <label for="petName">毛孩名字</label>
+              <input type="text" id="petName" placeholder="例如：豆豆" required>
+            </div>
+            <div>
+              <label for="petSpecies">種類</label>
+              <select id="petSpecies">
+                <option value="狗狗">狗狗</option>
+                <option value="貓咪">貓咪</option>
+                <option value="其他毛孩">其他毛孩</option>
+              </select>
+            </div>
+            <div>
+              <label for="petSize">體型</label>
+              <select id="petSize">
+                <option value="小型">小型</option>
+                <option value="中型">中型</option>
+                <option value="大型">大型</option>
+              </select>
+            </div>
+            <div>
+              <label for="petNotes">備註</label>
+              <input type="text" id="petNotes" placeholder="例如：怕生、喜歡小零食">
+            </div>
+          </div>
+          <button type="submit" class="btn">新增毛孩</button>
+          <div id="petMsg" class="msg"></div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>📋 我的毛孩列表</h2>
+        <div id="petList" class="pet-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentMode = 'login';
+
+    function switchTab(mode) {
+      currentMode = mode;
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('authSubmitBtn').textContent = mode === 'login' ? '登入' : '註冊並登入';
+      setMsg('authMsg', '', false);
+    }
+
+    function setMsg(id, text, isError) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.classList.toggle('error', Boolean(isError));
+    }
+
+    async function loadMe() {
+      const res = await fetch('/api/member?action=me');
+      const data = await res.json();
+      const authCard = document.getElementById('authCard');
+      const memberArea = document.getElementById('memberArea');
+
+      if (!data.loggedIn) {
+        authCard.classList.remove('hidden');
+        memberArea.classList.add('hidden');
+        return;
+      }
+
+      authCard.classList.add('hidden');
+      memberArea.classList.remove('hidden');
+      document.getElementById('welcomeUser').textContent = data.user.username;
+      renderPets(data.pets || []);
+    }
+
+    function renderPets(pets) {
+      const list = document.getElementById('petList');
+      if (pets.length === 0) {
+        list.innerHTML = '<p class="pet-meta">目前還沒有毛孩資料，快從上方新增第一隻吧！</p>';
+        return;
+      }
+      list.innerHTML = '';
+      pets.forEach((pet) => {
+        const item = document.createElement('div');
+        item.className = 'pet-item';
+
+        const info = document.createElement('div');
+        const title = document.createElement('div');
+        title.className = 'pet-title';
+        title.textContent = `${pet.name}（${pet.species} · ${pet.size}）`;
+
+        const meta = document.createElement('div');
+        meta.className = 'pet-meta';
+        meta.textContent = pet.notes ? `備註：${pet.notes}` : '備註：無';
+
+        info.appendChild(title);
+        info.appendChild(meta);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'btn-danger';
+        delBtn.textContent = '刪除';
+        delBtn.onclick = () => handleDeletePet(pet.id);
+
+        item.appendChild(info);
+        item.appendChild(delBtn);
+        list.appendChild(item);
+      });
+    }
+
+    async function handleAuth(event) {
+      event.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const action = currentMode === 'login' ? 'login' : 'register';
+
+      const res = await fetch(`/api/member?action=${action}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username, password })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg('authMsg', data.error || '操作失敗', true);
+        return;
+      }
+      document.getElementById('password').value = '';
+      await loadMe();
+    }
+
+    async function handleLogout() {
+      await fetch('/api/member?action=logout', { method: 'POST' });
+      await loadMe();
+    }
+
+    async function handleAddPet(event) {
+      event.preventDefault();
+      const name = document.getElementById('petName').value.trim();
+      const species = document.getElementById('petSpecies').value;
+      const size = document.getElementById('petSize').value;
+      const notes = document.getElementById('petNotes').value.trim();
+
+      const res = await fetch('/api/member?action=addPet', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, species, size, notes })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setMsg('petMsg', data.error || '新增失敗', true);
+        return;
+      }
+      document.getElementById('petForm').reset();
+      setMsg('petMsg', '已成功新增毛孩！', false);
+      await loadMe();
+    }
+
+    async function handleDeletePet(id) {
+      const res = await fetch('/api/member?action=deletePet', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id })
+      });
+      if (res.ok) {
+        await loadMe();
+      }
+    }
+
+    loadMe();
+  </script>
+</body>
+</html>

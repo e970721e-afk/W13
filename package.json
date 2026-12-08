@@ -1,0 +1,24 @@
+{
+  "name": "w14",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/e970721e-afk/W13.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/e970721e-afk/W13/issues"
+  },
+  "homepage": "https://github.com/e970721e-afk/W13#readme",
+  "dependencies": {
+    "@neondatabase/serverless": "^1.2.2"
+  }
+}

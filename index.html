@@ -263,6 +263,121 @@
       margin: 0 auto;
     }
 
+    /* 導覽列 */
+    .site-nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(9, 6, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .site-nav .nav-inner {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav .nav-brand {
+      font-weight: 700;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    .site-nav .nav-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .site-nav .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .site-nav .nav-links a:hover,
+    .site-nav .nav-links a.active {
+      color: var(--text-main);
+      background: rgba(168, 85, 247, 0.2);
+      border-color: var(--border);
+    }
+
+    /* 線上預約表單 */
+    .booking-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 48px;
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .booking-field label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .booking-field input,
+    .booking-field select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(9, 6, 18, 0.75);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .booking-submit {
+      background: linear-gradient(135deg, var(--primary), var(--accent-purple));
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 24px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .booking-submit:hover {
+      opacity: 0.9;
+    }
+
+    .booking-result {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: rgba(0, 229, 255, 0.1);
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
     @media (max-width: 768px) {
       header {
         padding: 32px 0 24px;
@@ -283,6 +398,20 @@
   </style>
 </head>
 <body>
+
+  <nav class="site-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-brand">🐾 寶貝勃鬥館</a>
+      <div class="nav-links">
+        <a href="index.html" class="active">首頁</a>
+        <a href="calc.html">消費試算</a>
+        <a href="lookup.html">服務查詢</a>
+        <a href="copy.html">預約訊息</a>
+        <a href="member.html">會員專區</a>
+        <a href="#booking">線上預約</a>
+      </div>
+    </div>
+  </nav>
 
   <!-- 1. 頂部：店名、介紹、營業時間、電話、地址 -->
   <header>
@@ -414,11 +543,65 @@
         </a>
       </div>
     </section>
+    <!-- 4. 線上預約表單 -->
+    <section id="booking">
+      <div class="section-header">
+        <h2 class="section-title">線上預約</h2>
+      </div>
+
+      <div class="booking-card">
+        <form id="bookingForm" onsubmit="submitBooking(event)">
+          <div class="booking-grid">
+            <div class="booking-field">
+              <label for="bkOwner">飼主稱呼</label>
+              <input type="text" id="bkOwner" placeholder="例如：陳先生 / 小美" required>
+            </div>
+            <div class="booking-field">
+              <label for="bkContact">聯絡電話或 LINE</label>
+              <input type="text" id="bkContact" placeholder="例如：0912-345-678" required>
+            </div>
+            <div class="booking-field">
+              <label for="bkPet">毛孩名字與品種</label>
+              <input type="text" id="bkPet" placeholder="例如：豆豆（柴犬）" required>
+            </div>
+            <div class="booking-field">
+              <label for="bkPlan">預約方案</label>
+              <select id="bkPlan">
+                <option value="純聞味道（公共區域）">純聞味道（公共區域）</option>
+                <option value="深入交流（公共區域）">深入交流（公共區域）</option>
+                <option value="一般包廂（2 小時）">一般包廂（2 小時）</option>
+                <option value="VIP 尊榮包廂（2 小時）">VIP 尊榮包廂（2 小時）</option>
+              </select>
+            </div>
+            <div class="booking-field">
+              <label for="bkTime">希望預約時間</label>
+              <input type="datetime-local" id="bkTime" required>
+            </div>
+          </div>
+          <button type="submit" class="booking-submit">送出預約申請</button>
+        </form>
+        <div id="bookingResult" class="booking-result"></div>
+      </div>
+    </section>
   </main>
 
   <footer>
     <p>© 寶貝勃鬥館 · 寵物自然社交空間</p>
   </footer>
+
+  <script>
+    function submitBooking(event) {
+      event.preventDefault();
+      const owner = document.getElementById('bkOwner').value.trim();
+      const contact = document.getElementById('bkContact').value.trim();
+      const pet = document.getElementById('bkPet').value.trim();
+      const plan = document.getElementById('bkPlan').value;
+      const time = document.getElementById('bkTime').value.replace('T', ' ');
+      const result = document.getElementById('bookingResult');
+      result.style.display = 'block';
+      result.textContent = `已收到預約申請！${owner} 您好，我們已登記「${pet}」預約「${plan}」（時間：${time}），將透過 ${contact} 與您確認。`;
+    }
+  </script>
 
 </body>
 </html>
